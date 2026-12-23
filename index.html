@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biodata Peserta - CBT TKA Bahasa Indonesia SMP Ulul Albab</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,26 +28,35 @@
             font-family: 'Poppins', sans-serif;
         }
 
+        html,
+        body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-text-size-adjust: 100%;
+        }
+
         body {
             background-color: var(--bg-color);
             background-image: radial-gradient(circle at top right, rgba(20, 184, 166, 0.08), transparent 40%),
-                              radial-gradient(circle at bottom left, rgba(29, 78, 216, 0.08), transparent 40%);
+                radial-gradient(circle at bottom left, rgba(29, 78, 216, 0.08), transparent 40%);
             color: var(--text-main);
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             min-height: 100vh;
-            padding: 20px;
+            padding: 20px 16px;
         }
 
         .card-container {
             background-color: #ffffff;
             width: 100%;
-            max-width: 620px;
+            max-width: 600px;
             border-radius: 22px;
             box-shadow: 0 14px 35px rgba(15, 23, 42, 0.07);
             overflow: hidden;
-            margin: 20px auto;
+            margin: auto;
             border: 1px solid #e2e8f0;
         }
 
@@ -58,7 +68,7 @@
 
         .brand-header {
             background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-            padding: 28px 32px 22px;
+            padding: 26px 28px 20px;
             border-bottom: 1.5px solid #e2e8f0;
             text-align: center;
         }
@@ -67,8 +77,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 28px;
-            margin-bottom: 18px;
+            gap: 24px;
+            margin-bottom: 16px;
             flex-wrap: wrap;
         }
 
@@ -77,12 +87,14 @@
             align-items: center;
             justify-content: center;
             background: #ffffff;
-            padding: 8px 14px;
+            padding: 6px 10px;
             border-radius: 14px;
+            max-width: 100%;
         }
 
         .logo-ulul-albab {
-            height: 86px;
+            height: 84px;
+            max-width: 100%;
             width: auto;
             object-fit: contain;
             display: block;
@@ -90,13 +102,15 @@
 
         .logo-divider {
             width: 1.5px;
-            height: 58px;
+            height: 56px;
             background-color: #cbd5e1;
             border-radius: 2px;
+            flex-shrink: 0;
         }
 
         .logo-ruangguru {
-            height: 52px;
+            height: 50px;
+            max-width: 100%;
             width: auto;
             object-fit: contain;
             display: block;
@@ -106,29 +120,30 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         .exam-pill {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            justify-content: center;
             background-color: #eff6ff;
             color: var(--primary-color);
             font-size: 12px;
             font-weight: 700;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.3px;
             padding: 6px 14px;
             border-radius: 999px;
             border: 1px solid #bfdbfe;
             text-transform: uppercase;
+            text-align: center;
         }
 
         .meta-pill {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            justify-content: center;
             background-color: #f0fdfa;
             color: #0f766e;
             font-size: 12px;
@@ -136,22 +151,26 @@
             padding: 6px 12px;
             border-radius: 999px;
             border: 1px solid #99f6e4;
+            text-align: center;
         }
 
         .card-content {
-            padding: 30px 40px 36px;
+            padding: 28px 36px 34px;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
         }
 
         .greeting-box {
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
 
         .greeting-box h1 {
-            font-size: 23px;
+            font-size: 22px;
             font-weight: 700;
             color: var(--text-main);
             margin-bottom: 10px;
+            line-height: 1.35;
         }
 
         .greeting-box p {
@@ -170,12 +189,24 @@
             font-weight: 600;
             margin-bottom: 7px;
             color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        .req-star {
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+        .opt-tag {
+            font-size: 12px;
+            font-weight: 500;
+            color: #6b7280;
         }
 
         .form-control {
             width: 100%;
             padding: 12px 16px;
-            font-size: 14px;
+            font-size: 15px;
             border: 1.5px solid var(--border-color);
             border-radius: 10px;
             background-color: #f9fafb;
@@ -196,9 +227,10 @@
 
         select.form-control {
             appearance: none;
+            padding-right: 40px;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            background-position: right 16px center;
+            background-position: right 14px center;
             background-size: 16px;
             cursor: pointer;
         }
@@ -208,17 +240,18 @@
             background: linear-gradient(135deg, var(--primary-color) 0%, #2563eb 100%);
             color: #ffffff;
             border: none;
-            padding: 15px;
+            padding: 15px 18px;
             font-size: 16px;
             font-weight: 600;
             border-radius: 12px;
             cursor: pointer;
             transition: all 0.25s ease;
-            margin-top: 12px;
+            margin-top: 10px;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 10px;
+            text-align: center;
             box-shadow: 0 6px 16px rgba(29, 78, 216, 0.22);
         }
 
@@ -238,37 +271,73 @@
             transform: none;
         }
 
-        @media (max-width: 480px) {
-            .brand-header {
-                padding: 22px 18px 18px;
+        /* Responsif untuk Tablet & HP */
+        @media (max-width: 768px) {
+            body {
+                padding: 14px 12px;
             }
 
-            .logos-wrapper {
-                gap: 16px;
-            }
-
-            .logo-ulul-albab {
-                height: 70px;
-            }
-
-            .logo-ruangguru {
-                height: 42px;
-            }
-
-            .logo-divider {
-                height: 46px;
+            .form-control {
+                /* 16px mencegah auto-zoom yang memotong layar di iPhone/iPad */
+                font-size: 16px;
             }
 
             .card-content {
-                padding: 22px 20px 26px;
+                padding: 24px 22px 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand-header {
+                padding: 20px 14px 16px;
+            }
+
+            .logos-wrapper {
+                gap: 14px;
+            }
+
+            .logo-ulul-albab {
+                height: 64px;
+            }
+
+            .logo-ruangguru {
+                height: 38px;
+            }
+
+            .logo-divider {
+                height: 42px;
+            }
+
+            .card-content {
+                padding: 20px 16px 24px;
             }
 
             .greeting-box h1 {
-                font-size: 20px;
+                font-size: 19px;
+            }
+
+            .greeting-box p {
+                font-size: 13.5px;
+            }
+
+            .btn-submit {
+                font-size: 15px;
+                padding: 14px 14px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .logo-divider {
+                display: none;
+            }
+
+            .logos-wrapper {
+                gap: 10px;
             }
         }
     </style>
 </head>
+
 <body>
 
     <div class="card-container">
@@ -290,70 +359,75 @@
                 <span class="meta-pill">30 Soal &bull; 75 Menit</span>
             </div>
         </div>
-        
+
         <div class="card-content">
             <div class="greeting-box">
-                <h1>Selamat Datang, Peserta Ujian! 👋</h1>
-                <p>Selamat mengikuti <strong>Tryout Tes Kemampuan Akademik (TKA) Bahasa Indonesia</strong> bagi siswa <strong>SMP Ulul Albab</strong> bersama <strong>Ruangguru</strong>. Silakan lengkapi biodata di bawah ini dengan benar sebelum memulai pengerjaan soal.</p>
+                <h1>Halo, Selamat Datang! 👋</h1>
+                <p>Selamat mengikuti <strong>Tryout Tes Kemampuan Akademik (TKA) Bahasa Indonesia</strong> bersama
+                    <strong>SMP Ulul Albab</strong> dan <strong>Ruangguru</strong>. Yuk, isi data dirimu di bawah ini
+                    sebelum mulai mengerjakan soal!</p>
             </div>
 
             <form id="formBiodata">
-                
+
                 <div class="form-group">
-                    <label for="nama">1. Nama Lengkap</label>
-                    <input type="text" id="nama" name="nama" class="form-control" placeholder="Masukkan nama lengkap kamu" required>
+                    <label for="nama">1. Nama Lengkap <span class="req-star">*</span></label>
+                    <input type="text" id="nama" name="nama" class="form-control"
+                        placeholder="Masukkan nama lengkap kamu" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="kelas">2. Kelas</label>
-                    <select id="kelas" name="kelas" class="form-control" required>
-                        <option value="" disabled selected>Pilih kelas kamu saat ini...</option>
-                        <option value="Kelas 7 SMP">Kelas 7 SMP</option>
-                        <option value="Kelas 8 SMP">Kelas 8 SMP</option>
-                        <option value="Kelas 9 SMP">Kelas 9 SMP</option>
+                    <label for="asalSekolah">2. Asal Sekolah (SD / MI) <span class="req-star">*</span></label>
+                    <input type="text" id="asalSekolah" name="asalSekolah" class="form-control"
+                        placeholder="Contoh: SDN 1 Taman / MI ..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="kelas">3. Kelas <span class="opt-tag">(Pilih kelasmu)</span></label>
+                    <select id="kelas" name="kelas" class="form-control">
+                        <option value="" selected>Pilih kelas kamu saat ini...</option>
+                        <option value="Kelas 4 SD">Kelas 4 SD</option>
+                        <option value="Kelas 5 SD">Kelas 5 SD</option>
+                        <option value="Kelas 6 SD">Kelas 6 SD</option>
                     </select>
                 </div>
-                
+
                 <div class="form-group">
-                    <label for="asalSekolah">3. Asal Sekolah</label>
-                    <input type="text" id="asalSekolah" name="asalSekolah" class="form-control" value="SMP Ulul Albab" placeholder="Contoh: SMP Ulul Albab" required>
+                    <label for="hpOrtu">4. No HP Orang Tua / Wali <span class="opt-tag">(Boleh dikosongkan jika
+                            lupa)</span></label>
+                    <input type="tel" id="hpOrtu" name="hpOrtu" class="form-control"
+                        placeholder="Contoh: 0812xxxxxxx (Opsional)">
                 </div>
 
                 <div class="form-group">
-                    <label for="hpOrtu">4. No HP Ortu / Wali</label>
-                    <input type="tel" id="hpOrtu" name="hpOrtu" class="form-control" placeholder="Contoh: 0812xxxxxxx" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="hpPribadi">5. No HP Pribadi (Opsional)</label>
-                    <input type="tel" id="hpPribadi" name="hpPribadi" class="form-control" placeholder="Contoh: 0813xxxxxxx (Kosongkan jika tidak ada)">
-                </div>
-
-                <div class="form-group">
-                    <label for="email">6. Email Aktif</label>
-                    <input type="email" id="email" name="email" class="form-control" placeholder="contoh@email.com" required>
+                    <label for="hpPribadi">5. No HP Siswa <span class="opt-tag">(Boleh dikosongkan jika tidak
+                            ada)</span></label>
+                    <input type="tel" id="hpPribadi" name="hpPribadi" class="form-control"
+                        placeholder="Contoh: 0813xxxxxxx (Opsional)">
                 </div>
 
                 <button type="submit" class="btn-submit" id="btnSubmit">
                     <span>Lanjut ke Tes Bahasa Indonesia</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        style="flex-shrink: 0;">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
                 </button>
-                
+
             </form>
         </div>
     </div>
 
     <script>
-        document.getElementById('formBiodata').addEventListener('submit', function(e) {
+        document.getElementById('formBiodata').addEventListener('submit', function (e) {
             e.preventDefault();
-            
+
             const btnSubmit = document.getElementById('btnSubmit');
             const btnText = btnSubmit.querySelector('span');
             const btnIcon = btnSubmit.querySelector('svg');
-            
+
             btnSubmit.disabled = true;
             btnText.innerText = 'Menyimpan Data...';
             btnIcon.style.display = 'none';
@@ -362,13 +436,14 @@
             // URL Google Apps Script (GANTI DENGAN URL DEPLOYMENT /exec KAMU)
             // -------------------------------------------------------------
             const scriptURL = 'https://script.google.com/macros/s/AKfycbzCorbDvs7DxNIQsH82KZXgoztOHA691eur6h5NT0JnRxrCorFQnNR3Xdz1Xv32ol12/exec';
-            
+
             const namaVal = document.getElementById('nama').value.trim();
-            const kelasVal = document.getElementById('kelas').value;
             const asalSekolahVal = document.getElementById('asalSekolah').value.trim();
-            const hpOrtuVal = document.getElementById('hpOrtu').value.trim();
-            const hpPribadiVal = document.getElementById('hpPribadi').value.trim();
-            const emailVal = document.getElementById('email').value.trim();
+            const kelasVal = document.getElementById('kelas').value || '-';
+            const hpOrtuVal = document.getElementById('hpOrtu').value.trim() || '-';
+            const hpPribadiVal = document.getElementById('hpPribadi').value.trim() || '-';
+
+            const infoKelasSekolah = (kelasVal !== '-') ? `${kelasVal} - ${asalSekolahVal}` : asalSekolahVal;
 
             const payload = {
                 action: 'simpanBiodata',
@@ -378,14 +453,13 @@
                     kelas: kelasVal,
                     asal_sekolah: asalSekolahVal,
                     hp_ortu: hpOrtuVal,
-                    hp_pribadi: hpPribadiVal,
-                    email: emailVal
+                    hp_pribadi: hpPribadiVal
                 }
             };
 
             // Simpan identitas peserta untuk Halaman 2 & reset sesi sebelumnya jika ganti peserta
             localStorage.setItem('cbt_ululalbab_nama', namaVal);
-            localStorage.setItem('cbt_ululalbab_kelas', kelasVal);
+            localStorage.setItem('cbt_ululalbab_kelas', infoKelasSekolah);
             localStorage.removeItem('cbt_ululalbab_endTime');
             localStorage.removeItem('cbt_ululalbab_answers');
 
@@ -396,32 +470,33 @@
                 return;
             }
 
-            fetch(scriptURL, { 
-                method: 'POST', 
+            fetch(scriptURL, {
+                method: 'POST',
                 headers: {
                     'Content-Type': 'text/plain;charset=utf-8',
                 },
-                body: JSON.stringify(payload) 
+                body: JSON.stringify(payload)
             })
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    window.location.href = 'halaman2.html'; 
-                } else {
-                    throw new Error(data.message || 'Respon bukan success');
-                }
-            })
-            .catch(error => {
-                console.error('Error!', error.message);
-                btnText.innerText = 'Gagal menyimpan, Coba lagi!';
-                
-                setTimeout(() => {
-                    btnSubmit.disabled = false;
-                    btnText.innerText = 'Lanjut ke Tes Bahasa Indonesia';
-                    btnIcon.style.display = 'block';
-                }, 3000);
-            });
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        window.location.href = 'halaman2.html';
+                    } else {
+                        throw new Error(data.message || 'Respon bukan success');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    btnText.innerText = 'Gagal menyimpan, Coba lagi!';
+
+                    setTimeout(() => {
+                        btnSubmit.disabled = false;
+                        btnText.innerText = 'Lanjut ke Tes Bahasa Indonesia';
+                        btnIcon.style.display = 'block';
+                    }, 3000);
+                });
         });
     </script>
 </body>
+
 </html>
