@@ -1,0 +1,104 @@
+function doPost(e) {
+  // Menggunakan blok try-catch agar jika terjadi error, penyebabnya dapat dilacak dengan jelas
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    
+    // Membaca data JSON yang dikirimkan dari file HTML (fetch dengan body JSON)
+    var requestData = JSON.parse(e.postData.contents);
+    var action = requestData.action;
+    var data = requestData.data;
+
+    // TAB 1: Rekap Biodata Peserta (Dari index.html)
+    if (action === 'simpanBiodata') {
+      var sheetBiodata = ss.getSheetByName('Biodata') || ss.insertSheet('Biodata');
+      
+      // Jika sheet masih kosong (baris terakhir = 0), buatkan header
+      if (sheetBiodata.getLastRow() === 0) {
+        sheetBiodata.appendRow([
+          'Timestamp',
+          'Nama',
+          'Kelas',
+          'Asal Sekolah',
+          'No HP Ortu',
+          'No HP Pribadi',
+          'Email'
+        ]);
+        sheetBiodata.getRange(1, 1, 1, 7).setFontWeight('bold');
+      }
+      
+      sheetBiodata.appendRow([
+        data.timestamp,
+        data.nama,
+        data.kelas,
+        data.asal_sekolah,
+        data.hp_ortu,
+        data.hp_pribadi,
+        data.email
+      ]);
+    }
+
+    // TAB 2: Rekap Hasil Tes CBT TKA Bahasa Indonesia (Dari halaman2.html)
+    else if (action === 'simpanHasilTes') {
+      var sheetHasil = ss.getSheetByName('Hasil Tes') || ss.insertSheet('Hasil Tes');
+      
+      // Jika sheet masih kosong, buatkan header 17 kolom sesuai 7 Sub-Kompetensi TKA Bahasa Indonesia
+      if (sheetHasil.getLastRow() === 0) {
+        sheetHasil.appendRow([
+          'Timestamp',
+          'Nama',
+          'Kelas',
+          'Skor Akhir',
+          'Benar',
+          'Salah',
+          'Kosong',
+          'Tingkat Skill',
+          'Durasi Mengerjakan',
+          'Detail Rekapan',
+          'Kategori Kosakata Khusus',
+          'Kategori Informasi Tersurat',
+          'Kategori Ide Pokok & Gagasan',
+          'Kategori Struktur & Hubungan Informasi',
+          'Kategori Makna Ungkapan',
+          'Kategori Simpulan & Analisis Tokoh',
+          'Kategori Evaluasi & Relevansi'
+        ]);
+        sheetHasil.getRange(1, 1, 1, 17).setFontWeight('bold');
+      }
+      
+      sheetHasil.appendRow([
+        data.timestamp,
+        data.nama,
+        data.kelas,
+        data.skor,
+        data.benar,
+        data.salah,
+        data.kosong,
+        data.tingkat_skill,
+        data.durasi,
+        data.detail,
+        data.kat_1,
+        data.kat_2,
+        data.kat_3,
+        data.kat_4,
+        data.kat_5,
+        data.kat_6,
+        data.kat_7
+      ]);
+    }
+
+    // Kirim respon "success" kembali ke file HTML
+    return ContentService.createTextOutput(JSON.stringify({ status: 'success' }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({ 
+      status: 'error', 
+      message: error.toString() 
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+// Fungsi doGet untuk memastikan URL Web App aktif saat dibuka di browser
+function doGet(e) {
+  return ContentService.createTextOutput('Web App CBT TKA Bahasa Indonesia SMP Ulul Albab Aktif dan Berjalan Baik!');
+}

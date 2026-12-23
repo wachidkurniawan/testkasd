@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT TKA Bahasa Indonesia - SMP Ulul Albab</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #1d4ed8;
+            --primary-hover: #1e40af;
+            --accent-teal: #14b8a6;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --answered-bg: #d1fae5;
+            --answered-border: #10b981;
+            --answered-text: #065f46;
+            --active-bg: #1d4ed8;
+            --active-text: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); }
+
+        /* Layar Persiapan */
+        #preparationScreen { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .prep-card {
+            background: var(--card-bg);
+            max-width: 640px;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .prep-top-bar { height: 6px; background: linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 50%, #14b8a6 100%); }
+        .prep-body { padding: 34px 38px 38px; }
+        .prep-logos { display: flex; justify-content: center; align-items: center; gap: 22px; margin-bottom: 20px; }
+        .prep-logo-ua { height: 68px; width: auto; object-fit: contain; }
+        .prep-logo-div { width: 1.5px; height: 46px; background: #cbd5e1; }
+        .prep-logo-rg { height: 40px; width: auto; object-fit: contain; }
+        .prep-card h1 { color: var(--primary-color); font-size: 23px; margin-bottom: 10px; }
+        .rules-list {
+            text-align: left;
+            background: #f8fafc;
+            padding: 20px 24px 20px 40px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 28px;
+            color: var(--text-muted);
+            line-height: 1.85;
+            font-size: 14px;
+        }
+        .rules-list li { margin-bottom: 6px; }
+        .rules-list li:last-child { margin-bottom: 0; }
+
+        /* Layar Ujian CBT */
+        #testScreen { display: none; flex-direction: column; min-height: 100vh; }
+        .cbt-header {
+            background: #ffffff;
+            padding: 12px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .cbt-brand-wrap { display: flex; align-items: center; gap: 12px; }
+        .header-logo-ua { height: 40px; width: auto; object-fit: contain; }
+        .header-logo-rg { height: 24px; width: auto; object-fit: contain; }
+        .header-div { width: 1px; height: 26px; background: #cbd5e1; }
+        .cbt-brand { font-weight: 700; color: var(--primary-color); font-size: 16px; margin-left: 4px; }
+        
+        .timer-box {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid #fca5a5;
+            transition: all 0.3s ease;
+        }
+        .timer-box.warning { animation: pulse 1s infinite; }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .student-badge {
+            background: #eff6ff;
+            color: var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            border: 1px solid #bfdbfe;
+        }
+        
+        .cbt-container {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 24px;
+            max-width: 1240px;
+            margin: 24px auto;
+            padding: 0 20px 30px;
+            width: 100%;
+            align-items: start;
+        }
+        .question-area {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px 35px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+            border: 1px solid var(--border-color);
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+        }
+        .question-item { display: none; }
+        .question-item.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 2px dashed var(--border-color);
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .q-number { font-size: 20px; font-weight: 700; color: var(--text-main); }
+        .topic-badge {
+            background: #eff6ff;
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #bfdbfe;
+        }
+
+        /* Kotak Teks Bacaan Lengkap */
+        .passage-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 5px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 22px 26px;
+            margin-bottom: 24px;
+        }
+        .passage-guide {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-color);
+            background: #dbeafe;
+            padding: 4px 12px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+        }
+        .passage-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .passage-body p {
+            font-size: 15px;
+            line-height: 1.85;
+            color: #1e293b;
+            margin-bottom: 14px;
+            text-align: justify;
+        }
+        .passage-body p:last-child { margin-bottom: 0; }
+
+        .q-text {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.75;
+            margin-bottom: 18px;
+            color: #111827;
+        }
+        .q-instruction {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #0f766e;
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .q-image {
+            max-width: 100%;
+            max-height: 360px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            display: block;
+            object-fit: contain;
+            background: #ffffff;
+        }
+        
+        .options-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fafafa;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .option-label:hover { border-color: #94a3b8; background: #f8fafc; }
+        .option-label:has(input:checked) { border-color: var(--primary-color); background: #eff6ff; }
+        .option-input {
+            margin-right: 14px;
+            margin-top: 3px;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+        .option-text { flex: 1; color: var(--text-main); }
+        .option-label:has(input:checked) .option-text { font-weight: 600; color: var(--primary-color); }
+
+        /* Opsi Bergambar (Bagan Soal No. 4) */
+        .option-label.has-diagram { align-items: center; background: #ffffff; padding: 16px 18px; }
+        .option-diagram-wrap { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+        .option-diagram-tag { font-weight: 700; font-size: 14px; color: var(--text-main); }
+        .option-label:has(input:checked) .option-diagram-tag { color: var(--primary-color); }
+        .option-diagram-img {
+            width: 100%;
+            max-width: 580px;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            display: block;
+        }
+
+        /* Tabel Benar/Salah & Sesuai/Tidak Sesuai */
+        .bs-table-wrap { overflow-x: auto; margin-bottom: 28px; border: 1.5px solid var(--border-color); border-radius: 12px; }
+        .bs-table { width: 100%; border-collapse: collapse; background: #ffffff; }
+        .bs-table th, .bs-table td { padding: 14px 16px; text-align: center; border-bottom: 1px solid var(--border-color); }
+        .bs-table tr:last-child td { border-bottom: none; }
+        .bs-table th:first-child, .bs-table td:first-child { text-align: center; width: 52px; font-weight: 600; color: var(--text-muted); }
+        .bs-table th:nth-child(2), .bs-table td:nth-child(2) { text-align: left; }
+        .bs-table th { background-color: #f8fafc; font-weight: 700; color: #334155; font-size: 14px; }
+        .bs-table td { font-size: 15px; line-height: 1.6; }
+        .bs-radio { width: 22px; height: 22px; accent-color: var(--primary-color); cursor: pointer; }
+
+        .navigation-buttons {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline { background: #ffffff; border: 2px solid var(--border-color); color: var(--text-main); }
+        .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-submit { background: var(--success-color); color: white; width: 100%; justify-content: center; padding: 15px; }
+        .btn-submit:hover { background: #059669; }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .sidebar {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+            border: 1px solid var(--border-color);
+            position: sticky;
+            top: 84px;
+        }
+        .sidebar-title { font-size: 16px; font-weight: 700; margin-bottom: 18px; text-align: center; }
+        .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-bottom: 22px; }
+        .nav-box {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.18s;
+            color: var(--text-muted);
+            background: #ffffff;
+        }
+        .nav-box:hover { border-color: var(--primary-color); }
+        .nav-box.answered { background: var(--answered-bg); border-color: var(--answered-border); color: var(--answered-text); }
+        .nav-box.active { background: var(--active-bg); border-color: var(--primary-color); color: var(--active-text); }
+
+        .legend { display: flex; flex-direction: column; gap: 9px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 22px; }
+        .legend-item { display: flex; align-items: center; gap: 10px; }
+        .legend-box { width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid #cbd5e1; }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #e5e7eb;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        #resultContainer {
+            display: none;
+            max-width: 600px;
+            margin: 45px auto;
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+            border: 1px solid var(--border-color);
+        }
+        .result-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 28px 0; }
+        .stat-card { background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); }
+        .stat-card.highlight { grid-column: span 3; background: #eff6ff; border-color: var(--primary-color); }
+        .stat-card.highlight .stat-val { color: var(--primary-color); font-size: 38px; }
+        .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .stat-val { font-size: 28px; font-weight: 700; margin-top: 5px; color: var(--text-main); }
+        .val-benar { color: var(--success-color); }
+        .val-salah { color: var(--danger-color); }
+        .val-kosong { color: var(--warning-color); }
+        
+        @media (max-width: 880px) {
+            .cbt-container { grid-template-columns: 1fr; }
+            .sidebar { position: static; order: 2; margin-top: 10px; }
+            .question-area { order: 1; padding: 22px 18px; min-height: auto; }
+            .passage-card { padding: 16px 18px; }
+            .passage-body p { text-align: left; font-size: 14.5px; }
+            .cbt-header { padding: 10px 15px; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+            .cbt-brand { display: none; }
+            .nav-grid { grid-template-columns: repeat(6, 1fr); }
+            .timer-box { font-size: 16px; padding: 6px 12px; }
+            .prep-body { padding: 26px 20px 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LAYAR PERSIAPAN UJIAN -->
+    <div id="preparationScreen">
+        <div class="prep-card">
+            <div class="prep-top-bar"></div>
+            <div class="prep-body">
+                <div class="prep-logos">
+                    <img src="logo-smp-ulul-albab.png" alt="Logo SMP Ulul Albab" class="prep-logo-ua">
+                    <div class="prep-logo-div"></div>
+                    <img src="logo-ruangguru.png" alt="Logo Ruangguru" class="prep-logo-rg">
+                </div>
+                <h1>Tryout CBT TKA Bahasa Indonesia</h1>
+                <p style="margin-bottom: 22px; color: var(--text-muted); font-size: 14.5px;">
+                    Selamat datang, <strong id="prepStudentName">Siswa</strong>. Bacalah petunjuk pengerjaan berikut sebelum memulai ujian.
+                </p>
+                
+                <ul class="rules-list">
+                    <li>✅ Ujian ini terdiri dari <strong>30 Soal</strong> Bahasa Indonesia berbasis teks bacaan.</li>
+                    <li>✅ Waktu pengerjaan adalah <strong>75 Menit</strong> tanpa jeda.</li>
+                    <li>✅ Terdapat 3 bentuk soal: <strong>Pilihan Ganda</strong>, <strong>Pilihan Ganda Kompleks</strong> (pilih lebih dari satu jawaban benar), dan <strong>Tabel Pernyataan</strong> (Benar/Salah atau Sesuai/Tidak Sesuai).</li>
+                    <li>✅ Teks bacaan ditampilkan secara utuh pada setiap nomor soal terkait agar mudah dibaca.</li>
+                    <li>✅ <strong>TIDAK ADA PENGURANGAN NILAI</strong> untuk jawaban salah.</li>
+                    <li>⚠️ Apabila waktu habis (<strong>00:00</strong>), jawaban akan <strong>dikumpulkan secara otomatis</strong>.</li>
+                </ul>
+
+                <button class="btn btn-primary" style="width: 100%; justify-content: center; padding: 16px; font-size: 16px;" onclick="startTest()">
+                    Mulai Ujian Sekarang
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAYAR UTAMA CBT -->
+    <div id="testScreen">
+        <div class="cbt-header">
+            <div class="cbt-brand-wrap">
+                <img src="logo-smp-ulul-albab.png" alt="SMP Ulul Albab" class="header-logo-ua">
+                <div class="header-div"></div>
+                <img src="logo-ruangguru.png" alt="Ruangguru" class="header-logo-rg">
+                <div class="cbt-brand">TKA Bahasa Indonesia</div>
+            </div>
+            <div class="timer-box" id="timerBox">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span id="timeDisplay">75:00</span>
+            </div>
+            <div class="student-badge" id="studentInfoBadge">Memuat...</div>
+        </div>
+
+        <div class="cbt-container">
+            <div class="question-area">
+                <form id="formKuis" onsubmit="return false;">
+                    <div id="questionsContainer"></div>
+                </form>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-outline" id="btnPrev" onclick="navigateQuestion('prev')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg> Sebelumnya
+                    </button>
+                    <button class="btn btn-primary" id="btnNext" onclick="navigateQuestion('next')">
+                        Selanjutnya <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <h3 class="sidebar-title">Navigasi Soal (1–30)</h3>
+                
+                <div class="nav-grid" id="navGrid"></div>
+
+                <div class="legend">
+                    <div class="legend-item"><div class="legend-box" style="background: var(--active-bg); border-color: var(--primary-color);"></div> Sedang Dibuka</div>
+                    <div class="legend-item"><div class="legend-box" style="background: var(--answered-bg); border-color: var(--answered-border);"></div> Sudah Dijawab</div>
+                    <div class="legend-item"><div class="legend-box" style="background: white;"></div> Belum Dijawab</div>
+                </div>
+
+                <button class="btn btn-submit" id="btnFinish" onclick="confirmSubmit()">Selesaikan Ujian</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAYAR HASIL UJIAN -->
+    <div id="resultContainer">
+        <div class="prep-logos" style="margin-bottom: 18px;">
+            <img src="logo-smp-ulul-albab.png" alt="Logo SMP Ulul Albab" style="height: 58px; width: auto;">
+            <div class="prep-logo-div"></div>
+            <img src="logo-ruangguru.png" alt="Logo Ruangguru" style="height: 34px; width: auto;">
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--success-color)" stroke-width="2" stroke-linecap="round" style="margin: 0 auto 14px auto; display: block;">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <h2 style="color: var(--success-color); margin-bottom: 8px;">Ujian Selesai!</h2>
+        <p style="color: var(--text-muted); font-size: 14.5px; line-height: 1.6;">
+            Terima kasih, jawaban Tryout CBT TKA Bahasa Indonesia kamu telah berhasil direkap oleh sistem SMP Ulul Albab. Berikut rincian hasil pengerjaanmu:
+        </p>
+        
+        <div class="result-stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Benar</div>
+                <div class="stat-val val-benar" id="resBenar">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Salah</div>
+                <div class="stat-val val-salah" id="resSalah">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Kosong</div>
+                <div class="stat-val val-kosong" id="resKosong">0</div>
+            </div>
+            <div class="stat-card highlight">
+                <div class="stat-label">Nilai Akhir (0–100)</div>
+                <div class="stat-val" id="resNilai">0</div>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="window.location.href='index.html'" style="margin: 0 auto;">Kembali ke Halaman Awal</button>
+    </div>
+
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <h3 style="color: var(--primary-color);">Menyimpan Jawaban...</h3>
+        <p style="color: var(--text-muted); font-size: 14px; margin-top: 10px;">Mohon tunggu, sistem sedang merekap nilai ujianmu.</p>
+    </div>
+
+    <script>
+        // -------------------------------------------------------------
+        // URL Google Apps Script (GANTI DENGAN URL DEPLOYMENT /exec KAMU)
+        // -------------------------------------------------------------
+        const scriptURL = 'URL_WEB_APP_APPS_SCRIPT_KAMU_DISINI';
+
+        const studentName = localStorage.getItem('cbt_ululalbab_nama') || 'Peserta Ujian';
+        const studentClass = localStorage.getItem('cbt_ululalbab_kelas') || 'SMP Ulul Albab';
+        
+        document.getElementById('prepStudentName').innerText = studentName;
+        document.getElementById('studentInfoBadge').innerText = `${studentName} | ${studentClass}`;
+
+        // -------------------------------------------------------------
+        // DAFTAR 6 TEKS BACAAN LENGKAP (DITAMPILKAN UTUH DI SETIAP SOAL TERKAIT)
+        // -------------------------------------------------------------
+        const passages = {
+            teks_1_5: {
+                guide: 'Perhatikan teks berikut untuk menjawab soal nomor 1–5!',
+                title: 'Hewan Langka Indonesia',
+                paragraphs: [
+                    '(1) Indonesia memiliki keanekaragaman hayati yang luar biasa, termasuk berbagai hewan langka yang hanya bisa ditemukan di wilayah tertentu. (2) Salah satu hewan langka tersebut adalah komodo, reptil raksasa yang menjadi predator puncak di habitatnya. (3) Komodo hanya hidup di beberapa pulau di Nusa Tenggara Timur, seperti Pulau Komodo dan Pulau Rinca. (4) Hewan ini memiliki tubuh besar dengan panjang mencapai tiga meter dan berat hingga 90 kilogram. (5) Komodo memiliki indra penciuman yang sangat tajam untuk melacak mangsa dari jarak jauh.',
+                    '(6) Selain komodo, Indonesia juga menjadi rumah bagi orangutan, kera besar yang terancam punah. (7) Orangutan hidup di hutan hujan tropis Kalimantan dan Sumatera. (8) Mereka menghabiskan sebagian besar waktu di atas pohon untuk mencari buah-buahan sebagai makanan utama. (9) Orangutan memiliki lengan yang panjang dan kuat untuk berayun dari satu pohon ke pohon lain. (10) Sayangnya, populasi orangutan terus menurun akibat kerusakan hutan.',
+                    '(11) Hewan langka lainnya adalah cenderawasih, burung cantik yang menjadi simbol Papua. (12) Bulu cendrawasih memiliki warna-warna cerah seperti kuning, merah, dan hijau yang memukau. (13) Burung jantan menggunakan bulu indahnya untuk menarik perhatian burung betina saat musim kawin. (14) Cenderawasih hidup di hutan-hutan lebat Papua dan sangat sulit ditemukan di alam liar.',
+                    '(15) Pelestarian hewan-hewan langka ini sangat penting untuk menjaga keseimbangan ekosistem Indonesia. (16) Pemerintah telah membuat taman nasional dan kawasan konservasi untuk melindungi habitat mereka. (17) Masyarakat juga perlu berperan aktif dengan tidak memburu atau memperdagangkan hewan langka. (18) Dengan upaya bersama, keberadaan hewan langka Indonesia dapat dipertahankan untuk generasi mendatang.'
+                ]
+            },
+            teks_6_10: {
+                guide: 'Perhatikan teks berikut untuk menjawab soal nomor 6–10!',
+                title: 'Petualangan di Kebun Binatang',
+                paragraphs: [
+                    '(1) Pagi itu, aku dan keluargaku berangkat ke Kebun Binatang Ragunan dengan penuh semangat. (2) Ayah sudah menyiapkan tas ransel biru kesayanganku yang berisi bekal makanan dan botol minum. (3) Aku sangat antusias karena ini adalah kunjungan pertamaku ke kebun binatang yang terkenal itu.',
+                    '(4) Setibanya di sana, kami langsung menuju area primata. (5) Aku terpesona melihat orang utan yang bergelantungan di tali dengan gesit seperti pemain sirkus yang mahir. (6) Mereka bergerak dengan lincah dari satu dahan ke dahan lainnya sambil sesekali menatap pengunjung dengan tatapan penuh rasa ingin tahu.',
+                    '(7) Setelah puas mengamati orang utan, kami berjalan menuju kandang harimau. (8) Di sana, aku melihat harimau sumatra yang sedang berbaring dengan tenang di balik kaca tebal. (9) Bulunya yang loreng oranye hitam tampak indah berkilauan di bawah cahaya lampu kandang. (10) "Wah, cantik sekali!" gumamku sambil mengambil foto dengan kamera.',
+                    '(11) Kami melanjutkan perjalanan menuju danau burung flamingo. (12) Burung-burung merah muda itu berdiri anggun dengan satu kaki terangkat, seolah sedang melakukan gerakan balet yang memukau. (13) Adikku, Rina, tertawa gembira melihat tingkah lucu mereka.',
+                    '(14) Saat waktu makan siang tiba, kami mencari tempat duduk di bawah pohon rindang. (15) Ayah membuka tas ransel untuk mengeluarkan bekal, tetapi wajahnya tiba-tiba berubah panik. (16) "Kameranya hilang!" seru Ayah dengan nada cemas. (17) Aku langsung memeriksa kantong celanaku dan menyadari bahwa aku telah meletakkan kamera itu di dekat kandang harimau saat mengambil foto tadi.',
+                    '(18) Kami segera berlari kembali ke kandang harimau dengan jantung berdebar-debar. (19) Untungnya, kamera itu masih ada di bangku dekat kandang, tidak tersentuh oleh siapa pun. (20) "Alhamdulillah, masih ada," ucap Ayah sambil menghela napas lega. (21) Aku merasa sangat bersalah karena kelalaianku hampir membuat kamera kesayangan Ayah hilang.',
+                    '(22) Pengalaman itu mengajarkanku pelajaran berharga. (23) Sejak saat itu, aku berjanji akan lebih berhati-hati menjaga barang berharga, terutama ketika sedang bepergian. (24) Meskipun sempat panik, hari itu tetap menjadi petualangan yang tak terlupakan bagiku.'
+                ]
+            },
+            teks_11_15: {
+                guide: 'Perhatikan teks berikut untuk menjawab soal nomor 11–15!',
+                title: 'Tradisi Smong: Warisan Leluhur Penyelamat Nyawa',
+                paragraphs: [
+                    '(1) Di Pulau Simeulue, Aceh, terdapat sebuah tradisi lisan yang telah diwariskan turun-temurun sejak ratusan tahun lalu. (2) Tradisi tersebut bernama Smong, yaitu sebuah lagu peringatan tentang tanda-tanda datangnya tsunami. (3) Kata "smong" dalam bahasa setempat memiliki arti tsunami atau gelombang besar yang menerjang daratan. (4) Lagu Smong diajarkan oleh orang tua kepada anak-anak mereka melalui nyanyian sederhana yang mudah diingat.',
+                    '(5) Isi lagu Smong menjelaskan dua tanda penting yang harus diperhatikan oleh penduduk pulau. (6) Tanda pertama adalah terjadinya gempa bumi yang kuat. (7) Tanda kedua adalah surutnya air laut secara tiba-tiba hingga dasar laut terlihat. (8) Apabila kedua tanda ini muncul, masyarakat harus segera berlari ke tempat yang tinggi, seperti bukit atau gunung.',
+                    '(9) Pada tahun 2004, gempa besar mengguncang Samudra Hindia dan memicu tsunami dahsyat yang melanda Aceh. (10) Ribuan nyawa melayang di berbagai wilayah pesisir. (11) Namun, di Pulau Simeulue, hanya sedikit korban jiwa yang jatuh. (12) Penduduk pulau tersebut mengingat pesan dalam lagu Smong dan langsung berlari ke tempat tinggi ketika merasakan gempa serta melihat air laut surut. (13) Tindakan cepat mereka berdasarkan pengetahuan tradisi inilah yang menyelamatkan ratusan nyawa.',
+                    '(14) Tradisi Smong kini menjadi contoh pentingnya kearifan lokal dalam menghadapi bencana alam. (15) Pemerintah dan lembaga pendidikan mulai mengajarkan lagu Smong kepada generasi muda di seluruh Aceh. (16) Dengan demikian, pengetahuan berharga dari leluhur tetap hidup dan dapat melindungi masyarakat di masa mendatang.'
+                ]
+            },
+            teks_16_20: {
+                guide: 'Perhatikan teks berikut untuk menjawab soal nomor 16–20!',
+                title: 'Makanan Tradisional Indonesia',
+                paragraphs: [
+                    '(1) Indonesia memiliki banyak makanan tradisional yang lezat dan unik. (2) Setiap daerah memiliki makanan khas sendiri. (3) Makanan tradisional bukan hanya untuk mengenyangkan perut, tetapi juga bagian dari budaya kita.',
+                    '(4) Makanan tradisional Indonesia menggunakan bahan-bahan alami yang mudah ditemukan. (5) Di Jawa, ada gudeg yang terbuat dari nangka muda. (6) Di Sumatera Barat, ada rendang yang dibuat dari daging sapi dengan rempah-rempah. (7) Di Papua, ada papeda yang terbuat dari sagu.',
+                    '(8) Membuat makanan tradisional memerlukan waktu dan kesabaran. (9) Rendang, misalnya, harus dimasak selama empat hingga enam jam agar bumbu meresap sempurna. (10) Proses yang panjang ini membuat rasa makanan tradisional sangat istimewa.',
+                    '(11) Sayangnya, banyak anak sekarang lebih suka makanan cepat saji seperti burger dan pizza. (12) Padahal, makanan tradisional lebih sehat karena menggunakan bahan alami tanpa pengawet.',
+                    '(13) Kita semua harus menjaga makanan tradisional agar tidak hilang. (14) Keluarga dapat memasak makanan tradisional di rumah. (15) Sekolah juga bisa mengajarkan cara membuat makanan tradisional. (16) Dengan begitu, makanan tradisional akan tetap ada untuk anak cucu kita nanti.'
+                ]
+            },
+            teks_21_25: {
+                guide: 'Perhatikan teks berikut untuk menjawab soal nomor 21–25!',
+                title: 'Mesin Penjual Otomatis Air Minum Gratis di Sekolah',
+                paragraphs: [
+                    '(1) Sekolah Dasar Harapan Bangsa kini memiliki mesin penjual otomatis air minum gratis yang dipasang di dekat kantin. (2) Mesin ini berbentuk seperti lemari es besar berwarna biru dengan layar sentuh di bagian depannya. (3) Setiap siswa dapat mengambil air minum sebanyak dua gelas setiap hari dengan cara memindai kartu pelajar mereka.',
+                    '(4) Sejak mesin ini dipasang tiga bulan lalu, kebiasaan siswa dalam minum air putih mengalami perubahan yang menggembirakan. (5) Dulu, banyak siswa yang lebih suka membeli minuman manis di kantin. (6) Sekarang, mereka berbondong-bondong mengantre di depan mesin untuk mengambil air putih saat istirahat. (7) Bahkan Rina, yang dulunya jarang minum air putih, kini selalu membawa botol minum untuk diisi ulang.',
+                    '(8) Kepala sekolah, Pak Budi, menjelaskan bahwa mesin ini dipasang untuk mendorong siswa hidup lebih sehat. (9) "Anak-anak seperti bunga yang perlu disiram agar tumbuh segar dan kuat," ujar Pak Budi dengan tersenyum. (10) Ia berharap dengan adanya mesin ini, siswa tidak lagi kehausan saat belajar dan bisa lebih konsentrasi.',
+                    '(11) Para guru juga ikut senang dengan perubahan ini. (12) Bu Sari, guru kelas 5, mengatakan bahwa siswa-siswanya kini jarang mengeluh pusing atau lemas saat pelajaran berlangsung. (13) Mereka terlihat lebih bersemangat mengikuti kegiatan belajar mengajar.'
+                ]
+            },
+            teks_26_30: {
+                guide: 'Perhatikan teks berikut untuk menjawab soal nomor 26–30!',
+                title: 'Surat dari Kakak',
+                paragraphs: [
+                    '(1) Pagi itu, Dika menemukan sebuah amplop di meja ruang tamu. (2) Amplop itu ditujukan untuknya dengan tulisan tangan Kak Rara, kakaknya yang sedang sekolah di kota lain. (3) Dika segera membuka amplop itu dengan hati berdebar.',
+                    '(4) Di dalam surat, Kak Rara menceritakan kehidupannya di sekolah asrama. (5) "Dik, kakak sangat merindukanmu," tulis Kak Rara. (6) "Setiap malam, kakak selalu teringat saat kita bermain layang-layang bersama." (7) "Kakak tahu kamu pasti sedih ditinggal kakak, tapi percayalah, kakak melakukan ini semua demi masa depan yang lebih baik."',
+                    '(8) Air mata Dika mulai jatuh. (9) Ia teringat saat Kak Rara berangkat tiga bulan lalu. (10) Dika sempat marah dan tidak mau mengantarkan kakaknya ke stasiun. (11) Ia merasa Kak Rara egois karena meninggalkannya. (12) Namun sekarang, setelah membaca surat ini, Dika mulai memahami bahwa kakaknya juga merindukan dirinya.',
+                    '(13) Dika segera mengambil kertas dan pulpen. (14) Dalam suratnya, Dika menulis permintaan maaf karena sempat marah. (15) Ia juga menulis bahwa ia sangat bangga memiliki kakak yang berani mengejar cita-citanya. (16) "Kak, aku akan menunggu kepulangan kakak dengan sabar," tulis Dika. (17) Sore itu, Dika mengantar suratnya ke kantor pos dengan perasaan lega. (18) Meskipun Kak Rara jauh, Dika tahu bahwa ikatan persaudaraan mereka tetap kuat.'
+                ]
+            }
+        };
+
+        // -------------------------------------------------------------
+        // DEFINISI 30 SOAL TKA BAHASA INDONESIA
+        // -------------------------------------------------------------
+        const finalQuestions = [
+            // TEKS 1 (SOAL 1–5)
+            {
+                id: 1,
+                type: 'pg',
+                topic: 'Kosakata Khusus',
+                passageKey: 'teks_1_5',
+                q: 'Kata yang menunjukkan istilah khusus dalam bidang biologi pada teks tersebut adalah ....',
+                options: [
+                    'keanekaragaman hayati',
+                    'hutan hujan tropis',
+                    'kawasan konservasi',
+                    'keseimbangan ekosistem'
+                ],
+                ans: 0
+            },
+            {
+                id: 2,
+                type: 'pg',
+                topic: 'Informasi Tersurat',
+                passageKey: 'teks_1_5',
+                q: 'Berdasarkan informasi dalam teks, hewan yang menggunakan indra penciuman untuk berburu adalah ....',
+                options: [
+                    'orang utan',
+                    'komodo',
+                    'cenderawasih',
+                    'reptil raksasa'
+                ],
+                ans: 1
+            },
+            {
+                id: 3,
+                type: 'pg_kompleks',
+                topic: 'Informasi Tersurat',
+                passageKey: 'teks_1_5',
+                q: 'Informasi apa saja yang disebutkan secara langsung dalam teks tentang habitat hewan langka Indonesia?<br><span class="q-instruction">Pilihlah pernyataan yang benar! Jawaban benar lebih dari satu.</span>',
+                options: [
+                    'Komodo hidup di pulau-pulau di Nusa Tenggara Timur.',
+                    'Orang utan dapat ditemukan di hutan Jawa dan Bali.',
+                    'Cenderawasih mendiami hutan-hutan lebat Papua.',
+                    'Semua hewan langka Indonesia hidup di kawasan taman nasional.'
+                ],
+                ans: [0, 2]
+            },
+            {
+                id: 4,
+                type: 'pg',
+                topic: 'Struktur & Hubungan Informasi',
+                passageKey: 'teks_1_5',
+                q: 'Bagan mana yang paling tepat menggambarkan struktur informasi hewan langka Indonesia dalam teks tersebut?',
+                options: ['Pilihan Bagan A', 'Pilihan Bagan B', 'Pilihan Bagan C', 'Pilihan Bagan D'],
+                optionImages: [
+                    'soal4-bagan-a.png',
+                    'soal4-bagan-b.png',
+                    'soal4-bagan-c.png',
+                    'soal4-bagan-d.png'
+                ],
+                ans: 2
+            },
+            {
+                id: 5,
+                type: 'pg',
+                topic: 'Ide Pokok & Gagasan',
+                passageKey: 'teks_1_5',
+                q: 'Apa gagasan utama yang ingin disampaikan penulis dalam teks tersebut?',
+                options: [
+                    'Indonesia memiliki berbagai jenis hewan langka yang harus dilindungi untuk menjaga ekosistem Indonesia.',
+                    'Hewan langka Indonesia seperti komodo, orang utan, dan cendrawasih memiliki ciri fisik yang unik dan menarik untuk dipelajari.',
+                    'Pemerintah Indonesia telah berhasil membuat banyak taman nasional untuk melindungi habitat hewan langka di seluruh nusantara.',
+                    'Setiap hewan langka Indonesia hidup di habitat khusus yang berbeda-beda sesuai dengan kebutuhan makanan dan reproduksi mereka.'
+                ],
+                ans: 0
+            },
+
+            // TEKS 2 (SOAL 6–10)
+            {
+                id: 6,
+                type: 'pg',
+                topic: 'Kosakata Khusus',
+                passageKey: 'teks_6_10',
+                q: 'Berdasarkan teks tersebut, hewan manakah yang digambarkan dengan kosakata yang menunjukkan keanggunan gerakan seperti penari?',
+                options: [
+                    'Orang utan',
+                    'Harimau sumatera',
+                    'Burung flamingo',
+                    'Semua hewan dalam cerita'
+                ],
+                ans: 2
+            },
+            {
+                id: 7,
+                type: 'tabel_bs',
+                topic: 'Informasi Tersurat',
+                passageKey: 'teks_6_10',
+                q: 'Berdasarkan teks tersebut, tentukan <strong>Benar</strong> atau <strong>Salah</strong> untuk setiap pernyataan berikut!',
+                col1: 'Benar',
+                col2: 'Salah',
+                statements: [
+                    'Ayah menyiapkan tas ransel biru berisi bekal makanan dan botol minum untuk perjalanan ke kebun binatang.',
+                    'Kamera Ayah hilang karena dicuri oleh pengunjung lain di dekat kandang harimau.',
+                    'Tokoh aku berjanji akan lebih berhati-hati menjaga barang berharga setelah kejadian tersebut.'
+                ],
+                ans: [0, 1, 0]
+            },
+            {
+                id: 8,
+                type: 'pg',
+                topic: 'Simpulan & Analisis Tokoh',
+                passageKey: 'teks_6_10',
+                q: 'Berdasarkan teks tersebut, kesimpulan apa yang paling tepat tentang peristiwa yang dialami tokoh aku dalam cerita?',
+                options: [
+                    'Tokoh aku mengalami petualangan yang menyenangkan tanpa ada masalah sama sekali selama di kebun binatang.',
+                    'Tokoh aku mengalami kepanikan karena kehilangan kamera, tetapi mendapat pelajaran berharga dari kejadian tersebut.',
+                    'Tokoh aku merasa kecewa dengan kunjungan ke kebun binatang karena hampir kehilangan kamera Ayah.',
+                    'Tokoh aku lebih fokus pada kejadian kehilangan kamera daripada menikmati keindahan hewan di kebun binatang.'
+                ],
+                ans: 1
+            },
+            {
+                id: 9,
+                type: 'pg',
+                topic: 'Simpulan & Analisis Tokoh',
+                passageKey: 'teks_6_10',
+                q: 'Perubahan apakah yang paling jelas dialami oleh tokoh aku dari awal hingga akhir cerita?',
+                options: [
+                    'Dari anak yang penakut menjadi anak yang berani menghadapi hewan buas.',
+                    'Dari anak yang tidak suka kebun binatang menjadi anak yang menyukai hewan.',
+                    'Dari anak yang pemalu menjadi anak yang percaya diri berinteraksi dengan orang lain.',
+                    'Dari anak yang ceroboh menjadi anak yang berkomitmen untuk lebih bertanggung jawab.'
+                ],
+                ans: 3
+            },
+            {
+                id: 10,
+                type: 'pg',
+                topic: 'Makna Ungkapan',
+                passageKey: 'teks_6_10',
+                q: 'Apa makna ungkapan "jantung berdebar-debar" pada kalimat "Kami segera berlari kembali ke kandang harimau dengan jantung berdebar-debar"?',
+                options: [
+                    'Tokoh aku dan keluarganya merasa lelah setelah berlari jauh menuju kandang harimau.',
+                    'Tokoh aku dan keluarganya merasa sangat cemas dan khawatir tentang nasib kamera yang tertinggal.',
+                    'Tokoh aku dan keluarganya merasa bersemangat ingin segera melihat harimau lagi.',
+                    'Tokoh aku dan keluarganya mengalami sakit jantung karena terlalu banyak berjalan.'
+                ],
+                ans: 1
+            },
+
+            // TEKS 3 (SOAL 11–15)
+            {
+                id: 11,
+                type: 'pg_kompleks',
+                topic: 'Kosakata Khusus',
+                passageKey: 'teks_11_15',
+                q: 'Kata atau frasa apa saja yang menunjukkan kosakata khusus terkait bencana alam dalam teks tersebut?<br><span class="q-instruction">Pilihlah pernyataan yang benar! Jawaban benar lebih dari satu.</span>',
+                options: [
+                    'Tradisi lisan',
+                    'Gempa bumi',
+                    'Tsunami',
+                    'Kearifan lokal'
+                ],
+                ans: [1, 2]
+            },
+            {
+                id: 12,
+                type: 'pg',
+                topic: 'Struktur & Hubungan Informasi',
+                passageKey: 'teks_11_15',
+                q: 'Pilihan mana yang paling tepat menggambarkan alur informasi tentang fungsi tradisi Smong berdasarkan teks tersebut?',
+                options: [
+                    'Tradisi Smong diajarkan &rarr; Gempa dan air laut surut terjadi &rarr; Masyarakat berlari ke tempat tinggi &rarr; Banyak korban jiwa',
+                    'Gempa bumi terjadi &rarr; Air laut surut &rarr; Masyarakat mengingat Smong &rarr; Berlari ke tempat tinggi &rarr; Nyawa terselamatkan',
+                    'Lagu Smong dinyanyikan &rarr; Tsunami datang &rarr; Masyarakat tetap di pantai &rarr; Tradisi gagal melindungi',
+                    'Tradisi lisan diwariskan &rarr; Pemerintah mengajarkan Smong &rarr; Gempa terjadi &rarr; Tidak ada korban sama sekali'
+                ],
+                ans: 1
+            },
+            {
+                id: 13,
+                type: 'tabel_bs',
+                topic: 'Ide Pokok & Gagasan',
+                passageKey: 'teks_11_15',
+                q: 'Tentukan <strong>Sesuai</strong> atau <strong>Tidak Sesuai</strong> untuk setiap pernyataan berikut sebagai gagasan pendukung dari ide pokok "Tradisi Smong efektif menyelamatkan nyawa dari ancaman tsunami"!',
+                col1: 'Sesuai',
+                col2: 'Tidak Sesuai',
+                statements: [
+                    'Lagu Smong mengajarkan tanda-tanda datangnya tsunami secara mudah diingat',
+                    'Penduduk Simeulue mengalami lebih sedikit korban jiwa dibanding daerah lain pada tsunami 2004',
+                    'Pemerintah mulai mengajarkan lagu Smong kepada generasi muda di seluruh Aceh'
+                ],
+                ans: [0, 0, 1]
+            },
+            {
+                id: 14,
+                type: 'pg',
+                topic: 'Evaluasi & Relevansi',
+                passageKey: 'teks_11_15',
+                q: 'Berdasarkan peristiwa dalam teks tersebut, contoh sikap yang paling relevan diterapkan dalam kehidupan sehari-hari adalah ...',
+                options: [
+                    'Menghafal semua lagu daerah agar tidak punah.',
+                    'Mendengarkan nasihat orang tua tentang keselamatan dan berhati-hati.',
+                    'Menghindari daerah pesisir karena berbahaya.',
+                    'Mempelajari semua jenis bencana alam secara mendalam.'
+                ],
+                ans: 1
+            },
+            {
+                id: 15,
+                type: 'pg',
+                topic: 'Struktur & Hubungan Informasi',
+                passageKey: 'teks_11_15',
+                q: 'Pernyataan mana yang paling menunjukkan adanya hubungan sebab-akibat yang logis antarinformasi dalam teks tersebut?',
+                options: [
+                    'Tradisi Smong berupa lagu sederhana, sehingga mudah diajarkan kepada anak-anak dan diingat saat darurat.',
+                    'Tsunami melanda Aceh pada tahun 2004, sehingga pemerintah membuat lagu Smong sebagai peringatan.',
+                    'Penduduk Simeulue tinggal di pulau, sehingga mereka tidak terkena dampak tsunami sama sekali.',
+                    'Lagu Smong dinyanyikan setiap hari, sehingga semua penduduk Aceh selamat dari bencana.'
+                ],
+                ans: 0
+            },
+
+            // TEKS 4 (SOAL 16–20)
+            {
+                id: 16,
+                type: 'pg',
+                topic: 'Informasi Tersurat',
+                passageKey: 'teks_16_20',
+                q: 'Apa yang digunakan untuk membuat makanan tradisional Indonesia menurut teks?',
+                options: [
+                    'Bahan-bahan impor yang mahal dari luar negeri.',
+                    'Bahan-bahan alami yang mudah ditemukan.',
+                    'Bahan-bahan buatan pabrik yang modern.',
+                    'Bahan-bahan yang sama dengan makanan cepat saji.'
+                ],
+                ans: 1
+            },
+            {
+                id: 17,
+                type: 'pg',
+                topic: 'Ide Pokok & Gagasan',
+                passageKey: 'teks_16_20',
+                q: 'Apa gagasan utama yang disampaikan pada paragraf ketiga teks tersebut?',
+                options: [
+                    'Membuat makanan tradisional memerlukan waktu dan kesabaran.',
+                    'Makanan tradisional memiliki rasa yang sangat enak.',
+                    'Rendang adalah makanan tradisional terenak di Indonesia.',
+                    'Semua makanan tradisional harus dimasak selama enam jam.'
+                ],
+                ans: 0
+            },
+            {
+                id: 18,
+                type: 'pg_kompleks',
+                topic: 'Evaluasi & Relevansi',
+                passageKey: 'teks_16_20',
+                q: 'Berdasarkan teks, manakah tindakan yang dapat kita lakukan untuk menjaga makanan tradisional dalam kehidupan sehari-hari?<br><span class="q-instruction">Pilihlah jawaban yang benar! Jawaban benar lebih dari satu.</span>',
+                options: [
+                    'Keluarga memasak makanan tradisional di rumah bersama-sama.',
+                    'Anak-anak sama sekali dilarang memakan burger dan pizza.',
+                    'Sekolah mengajarkan cara membuat makanan tradisional kepada siswa.',
+                    'Semua orang menghindari makanan tradisional karena ribet membuatnya.'
+                ],
+                ans: [0, 2]
+            },
+            {
+                id: 19,
+                type: 'pg',
+                topic: 'Simpulan & Analisis Tokoh',
+                passageKey: 'teks_16_20',
+                q: 'Mengapa banyak anak sekarang lebih suka makanan cepat saji daripada makanan tradisional?',
+                options: [
+                    'Karena makanan tradisional tidak enak dan tidak sehat.',
+                    'Karena makanan tradisional terlalu mahal harganya.',
+                    'Karena guru melarang anak-anak makan makanan tradisional.',
+                    'Karena makanan cepat saji lebih mudah dan cepat didapat.'
+                ],
+                ans: 3
+            },
+            {
+                id: 20,
+                type: 'pg',
+                topic: 'Evaluasi & Relevansi',
+                passageKey: 'teks_16_20',
+                q: 'Ani berkata: "Makanan cepat saji lebih baik daripada makanan tradisional karena lebih praktis."<br><br>Bagaimana penilaian yang tepat terhadap pernyataan Ani berdasarkan teks?',
+                options: [
+                    'Pernyataan Ani benar karena makanan cepat saji memang praktis.',
+                    'Pernyataan Ani kurang tepat karena mengabaikan fakta bahwa makanan tradisional lebih sehat dan merupakan bagian dari budaya kita.',
+                    'Pernyataan Ani benar karena semua orang sekarang lebih suka makanan cepat saji.',
+                    'Pernyataan Ani tidak tepat karena tidak semua makanan cepat saji lebih praktis.'
+                ],
+                ans: 1
+            },
+
+            // TEKS 5 (SOAL 21–25)
+            {
+                id: 21,
+                type: 'pg',
+                topic: 'Ide Pokok & Gagasan',
+                passageKey: 'teks_21_25',
+                q: 'Apa ide pokok paragraf kedua dalam teks tersebut?',
+                options: [
+                    'Mesin air minum gratis dipasang tiga bulan yang lalu di sekolah.',
+                    'Siswa dulu lebih suka membeli minuman manis daripada air putih.',
+                    'Kebiasaan minum air putih siswa berubah menjadi lebih baik setelah ada mesin.',
+                    'Rina sekarang selalu membawa botol minum untuk diisi ulang.'
+                ],
+                ans: 2
+            },
+            {
+                id: 22,
+                type: 'pg',
+                topic: 'Simpulan & Analisis Tokoh',
+                passageKey: 'teks_21_25',
+                q: 'Bagaimana perubahan yang dialami Rina setelah mesin air minum dipasang di sekolah?',
+                options: [
+                    'Rina menjadi lebih sering membeli minuman manis di kantin.',
+                    'Rina yang dulunya jarang minum air putih kini rajin membawa botol minum.',
+                    'Rina menjadi siswa yang paling sering mengantre di depan mesin.',
+                    'Rina tidak lagi merasa kehausan saat belajar di kelas.'
+                ],
+                ans: 1
+            },
+            {
+                id: 23,
+                type: 'pg_kompleks',
+                topic: 'Makna Ungkapan',
+                passageKey: 'teks_21_25',
+                q: 'Kalimat manakah yang menjelaskan makna ungkapan "Anak-anak seperti bunga yang perlu disiram agar tumbuh segar dan kuat" dalam teks tersebut?<br><span class="q-instruction">Pilihlah semua pernyataan yang benar! Jawaban benar lebih dari satu.</span>',
+                options: [
+                    'Siswa perlu minum air putih yang cukup agar tetap sehat dan bisa belajar dengan baik.',
+                    'Siswa harus rajin menyiram tanaman di taman sekolah setiap hari.',
+                    'Siswa perlu mendapat perhatian dan kebutuhan dasar agar bisa berkembang dengan baik.',
+                    'Siswa harus selalu membawa botol minum seperti membawa alat penyiram tanaman.',
+                    'Siswa memerlukan asupan air yang cukup untuk menjaga tubuh tetap prima.'
+                ],
+                ans: [0, 2, 4]
+            },
+            {
+                id: 24,
+                type: 'pg',
+                topic: 'Simpulan & Analisis Tokoh',
+                passageKey: 'teks_21_25',
+                q: 'Berdasarkan teks, apa yang dapat disimpulkan tentang perubahan suasana belajar di kelas setelah mesin air minum dipasang?',
+                options: [
+                    'Suasana kelas menjadi lebih gaduh karena siswa sering keluar masuk untuk mengambil air.',
+                    'Suasana kelas tidak berubah karena hanya beberapa siswa yang menggunakan mesin.',
+                    'Suasana belajar terganggu karena siswa lebih fokus pada mesin daripada pelajaran.',
+                    'Suasana belajar menjadi lebih baik karena siswa lebih sehat dan bersemangat.'
+                ],
+                ans: 3
+            },
+            {
+                id: 25,
+                type: 'pg',
+                topic: 'Makna Ungkapan',
+                passageKey: 'teks_21_25',
+                q: 'Apa makna ungkapan "berbondong-bondong mengantre" dalam kalimat "Sekarang, mereka berbondong-bondong mengantre di depan mesin untuk mengambil air putih saat istirahat"?',
+                options: [
+                    'Siswa mengantre dengan tertib satu per satu tanpa berdesakan.',
+                    'Siswa datang dalam jumlah banyak secara bersamaan untuk mengantre.',
+                    'Siswa mengantre sambil bercakap-cakap dengan teman-temannya.',
+                    'Siswa mengantre dengan membawa botol minum yang besar.'
+                ],
+                ans: 1
+            },
+
+            // TEKS 6 (SOAL 26–30)
+            {
+                id: 26,
+                type: 'pg',
+                topic: 'Evaluasi & Relevansi',
+                passageKey: 'teks_26_30',
+                q: 'Peristiwa yang dialami Dika dalam cerita dapat kita temukan dalam kehidupan sehari-hari. Situasi seperti apa yang paling mirip dengan pengalaman Dika?',
+                options: [
+                    'Seorang anak yang senang karena kakaknya pergi sehingga ia bisa mendapat kamar sendiri.',
+                    'Seorang anak yang awalnya kesal ditinggal kakaknya bekerja ke luar kota, tetapi kemudian memahami dan mendukung keputusan tersebut.',
+                    'Seorang anak yang tidak pernah merasa rindu kepada kakaknya yang pergi karena mereka tidak pernah akur.',
+                    'Seorang anak yang memaksa kakaknya untuk tidak melanjutkan sekolah agar tetap tinggal di rumah.'
+                ],
+                ans: 1
+            },
+            {
+                id: 27,
+                type: 'pg',
+                topic: 'Simpulan & Analisis Tokoh',
+                passageKey: 'teks_26_30',
+                q: 'Perasaan apa yang paling dominan dialami Dika ketika membaca surat dari kakaknya?',
+                options: [
+                    'Marah karena merasa kakaknya tidak peduli dengan perasaannya.',
+                    'Takut karena khawatir kakaknya tidak akan pernah pulang.',
+                    'Terharu karena menyadari bahwa kakaknya juga merindukannya.',
+                    'Bosan karena isi surat kakaknya terlalu panjang.'
+                ],
+                ans: 2
+            },
+            {
+                id: 28,
+                type: 'pg',
+                topic: 'Struktur & Hubungan Informasi',
+                passageKey: 'teks_26_30',
+                q: 'Manakah pernyataan yang paling sesuai dengan hubungan antara tindakan Dika di awal dan di akhir cerita?',
+                options: [
+                    'Tindakan Dika yang membalas surat dengan permintaan maaf menunjukkan perubahan sikapnya setelah memahami perasaan kakaknya.',
+                    'Dika tetap konsisten tidak mau menerima keputusan kakaknya dari awal hingga akhir cerita.',
+                    'Dika membalas surat kakaknya hanya karena dipaksa oleh orang tuanya.',
+                    'Dika menjadi semakin marah setelah membaca surat kakaknya.'
+                ],
+                ans: 0
+            },
+            {
+                id: 29,
+                type: 'pg',
+                topic: 'Evaluasi & Relevansi',
+                passageKey: 'teks_26_30',
+                q: 'Pelajaran apa yang paling relevan dari pengalaman Dika yang dapat diterapkan dalam kehidupan sehari-hari kita?',
+                options: [
+                    'Kita harus selalu marah kepada anggota keluarga yang pergi meninggalkan kita.',
+                    'Surat-menyurat adalah satu-satunya cara berkomunikasi dengan orang yang jauh.',
+                    'Memahami sudut pandang orang lain dapat mengubah perasaan negatif kita menjadi dukungan yang positif.',
+                    'Kita tidak perlu meminta maaf atas kesalahan yang pernah kita lakukan.'
+                ],
+                ans: 2
+            },
+            {
+                id: 30,
+                type: 'pg_kompleks',
+                topic: 'Evaluasi & Relevansi',
+                passageKey: 'teks_26_30',
+                q: 'Berdasarkan pengalaman Dika dalam cerita, pilih semua pernyataan berikut yang menunjukkan relevansi peristiwa dalam teks dengan kehidupan sehari-hari kita!<br><span class="q-instruction">Pilihlah semua pernyataan yang benar! Jawaban benar lebih dari satu.</span>',
+                options: [
+                    'Kesalahpahaman dengan anggota keluarga bisa diselesaikan melalui komunikasi yang baik.',
+                    'Orang yang pergi jauh selalu tidak peduli dengan perasaan orang-orang yang ditinggalkan.',
+                    'Meminta maaf atas kesalahan kita adalah tanda kedewasaan dan tanggung jawab.',
+                    'Kita harus memaksa orang yang kita sayangi untuk tidak mengejar impian mereka.',
+                    'Mendukung anggota keluarga yang mengejar cita-cita adalah wujud kasih sayang yang tulus.'
+                ],
+                ans: [0, 2, 4]
+            }
+        ];
+
+        const totalQuestions = finalQuestions.length;
+        let currentIndex = 0;
+        let timerInterval;
+        const TOTAL_TIME_SEC = 75 * 60; // Durasi pengerjaan: 75 menit
+        let currentAnswers = {};
+
+        window.addEventListener('load', () => {
+            if (localStorage.getItem('cbt_ululalbab_endTime')) {
+                resumeTest();
+            }
+        });
+
+        function startTest() {
+            document.getElementById('preparationScreen').style.display = 'none';
+            document.getElementById('testScreen').style.display = 'flex';
+            
+            buildTestUI();
+            
+            const endTime = Date.now() + (TOTAL_TIME_SEC * 1000);
+            localStorage.setItem('cbt_ululalbab_endTime', endTime);
+            
+            startTimerInterval();
+        }
+
+        function resumeTest() {
+            document.getElementById('preparationScreen').style.display = 'none';
+            document.getElementById('testScreen').style.display = 'flex';
+            
+            buildTestUI();
+            
+            const savedAnswers = JSON.parse(localStorage.getItem('cbt_ululalbab_answers') || '{}');
+            currentAnswers = savedAnswers;
+
+            for (let i = 0; i < finalQuestions.length; i++) {
+                const ans = currentAnswers[i];
+                if (ans !== undefined && ans !== null) {
+                    if (finalQuestions[i].type === 'pg' && ans !== '') {
+                        const radio = document.getElementById(`q${i}_opt${ans}`);
+                        if (radio) radio.checked = true;
+                        document.getElementById(`nav_box_${i}`).classList.add('answered');
+                    } else if (finalQuestions[i].type === 'pg_kompleks' && Array.isArray(ans) && ans.length > 0) {
+                        ans.forEach(val => {
+                            const cb = document.getElementById(`q${i}_opt${val}`);
+                            if (cb) cb.checked = true;
+                        });
+                        document.getElementById(`nav_box_${i}`).classList.add('answered');
+                    } else if (finalQuestions[i].type === 'tabel_bs' && Array.isArray(ans) && ans.length > 0) {
+                        ans.forEach((val, statementIndex) => {
+                            if (val !== null && val !== undefined) {
+                                const radio = document.getElementById(`q${i}_stmt${statementIndex}_val${val}`);
+                                if (radio) radio.checked = true;
+                            }
+                        });
+                        
+                        let allAnswered = true;
+                        for (let k = 0; k < finalQuestions[i].statements.length; k++) {
+                            if (ans[k] === null || ans[k] === undefined) allAnswered = false;
+                        }
+                        if (allAnswered) document.getElementById(`nav_box_${i}`).classList.add('answered');
+                    }
+                }
+            }
+            startTimerInterval();
+        }
+
+        function renderPassageHTML(passageKey) {
+            const p = passages[passageKey];
+            if (!p) return '';
+            const paragraphsHTML = p.paragraphs.map(par => `<p>${par}</p>`).join('');
+            return `
+                <div class="passage-card">
+                    <div class="passage-guide">📖 ${p.guide}</div>
+                    <div class="passage-title">${p.title}</div>
+                    <div class="passage-body">${paragraphsHTML}</div>
+                </div>
+            `;
+        }
+
+        function buildTestUI() {
+            const container = document.getElementById('questionsContainer');
+            const grid = document.getElementById('navGrid');
+            
+            let htmlQuestions = '';
+            let htmlGrid = '';
+
+            finalQuestions.forEach((q, index) => {
+                const no = index + 1;
+                let answerAreaHTML = '';
+
+                if (q.type === 'pg') {
+                    let optionsHTML = '';
+                    const hasOptImages = Array.isArray(q.optionImages) && q.optionImages.length === q.options.length;
+                    q.options.forEach((opt, i) => {
+                        const optId = `q${index}_opt${i}`;
+                        const abjad = String.fromCharCode(65 + i);
+                        if (hasOptImages) {
+                            optionsHTML += `
+                                <label class="option-label has-diagram" for="${optId}">
+                                    <input type="radio" class="option-input" name="question_${index}" id="${optId}" value="${i}" onchange="markAnsweredPG(${index})">
+                                    <div class="option-diagram-wrap">
+                                        <span class="option-diagram-tag">Pilihan ${abjad}</span>
+                                        <img src="${q.optionImages[i]}" alt="Bagan Pilihan ${abjad}" class="option-diagram-img">
+                                    </div>
+                                </label>
+                            `;
+                        } else {
+                            optionsHTML += `
+                                <label class="option-label" for="${optId}">
+                                    <input type="radio" class="option-input" name="question_${index}" id="${optId}" value="${i}" onchange="markAnsweredPG(${index})">
+                                    <span class="option-text"><strong>${abjad}.</strong> ${opt}</span>
+                                </label>
+                            `;
+                        }
+                    });
+                    answerAreaHTML = `<div class="options-grid">${optionsHTML}</div>`;
+                } else if (q.type === 'pg_kompleks') {
+                    let optionsHTML = '';
+                    q.options.forEach((opt, i) => {
+                        const optId = `q${index}_opt${i}`;
+                        optionsHTML += `
+                            <label class="option-label" for="${optId}">
+                                <input type="checkbox" class="option-input" name="question_${index}" id="${optId}" value="${i}" onchange="markAnsweredKompleks(${index})">
+                                <span class="option-text">${opt}</span>
+                            </label>
+                        `;
+                    });
+                    answerAreaHTML = `<div class="options-grid">${optionsHTML}</div>`;
+                } else if (q.type === 'tabel_bs') {
+                    let rowsHTML = '';
+                    q.statements.forEach((stmt, i) => {
+                        rowsHTML += `
+                            <tr>
+                                <td>${i + 1}.</td>
+                                <td>${stmt}</td>
+                                <td><input type="radio" name="q${index}_stmt${i}" id="q${index}_stmt${i}_val0" value="0" class="bs-radio" onchange="markAnsweredTabelBS(${index})"></td>
+                                <td><input type="radio" name="q${index}_stmt${i}" id="q${index}_stmt${i}_val1" value="1" class="bs-radio" onchange="markAnsweredTabelBS(${index})"></td>
+                            </tr>
+                        `;
+                    });
+                    answerAreaHTML = `
+                        <div class="bs-table-wrap">
+                            <table class="bs-table">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Pernyataan</th>
+                                        <th style="width: 115px;">${q.col1}</th>
+                                        <th style="width: 115px;">${q.col2}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rowsHTML}</tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+
+                const passageHTML = renderPassageHTML(q.passageKey);
+
+                let imgHtml = '';
+                if (q.image) {
+                    imgHtml = `<img src="${q.image}" class="q-image" alt="Ilustrasi Soal ${no}">`;
+                }
+
+                htmlQuestions += `
+                    <div class="question-item" id="question_box_${index}">
+                        <div class="q-header">
+                            <div class="q-number">Soal No. ${no}</div>
+                            <div class="topic-badge">${q.topic}</div>
+                        </div>
+                        ${passageHTML}
+                        <div class="q-text">${no}. ${q.q}</div>
+                        ${imgHtml}
+                        ${answerAreaHTML}
+                    </div>
+                `;
+
+                htmlGrid += `<div class="nav-box" id="nav_box_${index}" onclick="jumpToQuestion(${index})">${no}</div>`;
+            });
+
+            container.innerHTML = htmlQuestions;
+            grid.innerHTML = htmlGrid;
+            
+            showQuestion(0);
+        }
+
+        function startTimerInterval() {
+            updateTimerDisplay();
+            timerInterval = setInterval(updateTimerDisplay, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const endTime = parseInt(localStorage.getItem('cbt_ululalbab_endTime'), 10);
+            if (!endTime) return;
+
+            const timeLeft = Math.floor((endTime - Date.now()) / 1000);
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                document.getElementById('timeDisplay').innerText = '00:00';
+                autoSubmit();
+                return;
+            }
+            
+            if (timeLeft <= 300) {
+                document.getElementById('timerBox').classList.add('warning');
+            } else {
+                document.getElementById('timerBox').classList.remove('warning');
+            }
+
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timeDisplay').innerText =
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function showQuestion(index) {
+            document.querySelectorAll('.question-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-box').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(`question_box_${index}`).classList.add('active');
+            document.getElementById(`nav_box_${index}`).classList.add('active');
+            
+            currentIndex = index;
+            
+            document.getElementById('btnPrev').disabled = (currentIndex === 0);
+            document.getElementById('btnNext').disabled = (currentIndex === finalQuestions.length - 1);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateQuestion(dir) {
+            if (dir === 'next' && currentIndex < finalQuestions.length - 1) showQuestion(currentIndex + 1);
+            if (dir === 'prev' && currentIndex > 0) showQuestion(currentIndex - 1);
+        }
+
+        function jumpToQuestion(index) {
+            showQuestion(index);
+        }
+
+        function markAnsweredPG(index) {
+            const selected = document.querySelector(`input[name="question_${index}"]:checked`);
+            if (selected) {
+                currentAnswers[index] = selected.value;
+                document.getElementById(`nav_box_${index}`).classList.add('answered');
+                localStorage.setItem('cbt_ululalbab_answers', JSON.stringify(currentAnswers));
+            }
+        }
+
+        function markAnsweredKompleks(index) {
+            const checkedBoxes = document.querySelectorAll(`input[name="question_${index}"]:checked`);
+            const vals = [];
+            checkedBoxes.forEach(cb => vals.push(parseInt(cb.value, 10)));
+            currentAnswers[index] = vals;
+            
+            if (vals.length > 0) {
+                document.getElementById(`nav_box_${index}`).classList.add('answered');
+            } else {
+                document.getElementById(`nav_box_${index}`).classList.remove('answered');
+            }
+            localStorage.setItem('cbt_ululalbab_answers', JSON.stringify(currentAnswers));
+        }
+
+        function markAnsweredTabelBS(index) {
+            const q = finalQuestions[index];
+            const ansArray = [];
+            let allAnswered = true;
+
+            for (let i = 0; i < q.statements.length; i++) {
+                const checkedNode = document.querySelector(`input[name="q${index}_stmt${i}"]:checked`);
+                if (checkedNode) {
+                    ansArray.push(parseInt(checkedNode.value, 10));
+                } else {
+                    ansArray.push(null);
+                    allAnswered = false;
+                }
+            }
+            
+            currentAnswers[index] = ansArray;
+            
+            if (allAnswered) {
+                document.getElementById(`nav_box_${index}`).classList.add('answered');
+            } else {
+                document.getElementById(`nav_box_${index}`).classList.remove('answered');
+            }
+            localStorage.setItem('cbt_ululalbab_answers', JSON.stringify(currentAnswers));
+        }
+
+        function isQuestionUnanswered(q, ans) {
+            if (q.type === 'tabel_bs') {
+                if (!Array.isArray(ans) || ans.length < q.statements.length) return true;
+                return ans.some(v => v === null || v === undefined);
+            }
+            if (ans === undefined || ans === null) return true;
+            if (typeof ans === 'string' && ans.trim() === '') return true;
+            if (Array.isArray(ans) && ans.length === 0) return true;
+            return false;
+        }
+
+        function confirmSubmit() {
+            let unanswered = 0;
+            for (let i = 0; i < finalQuestions.length; i++) {
+                if (isQuestionUnanswered(finalQuestions[i], currentAnswers[i])) {
+                    unanswered++;
+                }
+            }
+            
+            const msg = unanswered > 0 
+                ? `Masih ada ${unanswered} soal yang belum dijawab lengkap. Yakin ingin menyelesaikan ujian?`
+                : 'Kamu sudah menjawab semua 30 soal. Yakin ingin mengumpulkan sekarang?';
+                
+            if (confirm(msg)) {
+                processSubmission();
+            }
+        }
+
+        function autoSubmit() {
+            alert('Waktu pengerjaan 75 menit telah habis! Jawaban kamu akan dikumpulkan secara otomatis.');
+            processSubmission();
+        }
+
+        function showResultScreen(totalCorrect, totalSalah, totalKosong, finalScore) {
+            document.getElementById('loadingOverlay').style.display = 'none';
+            document.getElementById('resultContainer').style.display = 'block';
+            document.getElementById('resBenar').innerText = totalCorrect;
+            document.getElementById('resSalah').innerText = totalSalah;
+            document.getElementById('resKosong').innerText = totalKosong;
+            document.getElementById('resNilai').innerText = finalScore;
+
+            localStorage.removeItem('cbt_ululalbab_endTime');
+            localStorage.removeItem('cbt_ululalbab_answers');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function processSubmission() {
+            clearInterval(timerInterval);
+            document.getElementById('testScreen').style.display = 'none';
+            document.getElementById('loadingOverlay').style.display = 'flex';
+
+            let totalCorrect = 0;
+            let totalKosong = 0;
+            
+            // Daftar 7 Sub-Kompetensi TKA Bahasa Indonesia untuk Rekap Spreadsheet
+            const topicList = [
+                'Kosakata Khusus',
+                'Informasi Tersurat',
+                'Ide Pokok & Gagasan',
+                'Struktur & Hubungan Informasi',
+                'Makna Ungkapan',
+                'Simpulan & Analisis Tokoh',
+                'Evaluasi & Relevansi'
+            ];
+            const topicStats = {};
+            topicList.forEach(t => {
+                topicStats[t] = { correct: 0, total: 0 };
+            });
+
+            finalQuestions.forEach((q, index) => {
+                const ans = currentAnswers[index];
+                let isKosong = false;
+                let isCorrect = false;
+                
+                if (q.type === 'tabel_bs') {
+                    if (!Array.isArray(ans) || ans.every(v => v === null || v === undefined)) {
+                        isKosong = true;
+                    } else {
+                        isCorrect = ans.length === q.ans.length && q.ans.every((val, idx) => ans[idx] === val);
+                    }
+                } else if (ans === undefined || ans === null ||
+                    (typeof ans === 'string' && String(ans).trim() === '') ||
+                    (Array.isArray(ans) && ans.length === 0)) {
+                    isKosong = true;
+                } else if (q.type === 'pg') {
+                    if (parseInt(ans, 10) === parseInt(q.ans, 10)) {
+                        isCorrect = true;
+                    }
+                } else if (q.type === 'pg_kompleks') {
+                    if (Array.isArray(ans) && Array.isArray(q.ans)) {
+                        isCorrect = ans.length === q.ans.length && q.ans.every(val => ans.includes(val));
+                    }
+                }
+
+                topicStats[q.topic].total++;
+
+                if (isKosong) {
+                    totalKosong++;
+                } else if (isCorrect) {
+                    totalCorrect++;
+                    topicStats[q.topic].correct++;
+                }
+            });
+
+            const totalSalah = totalQuestions - totalCorrect - totalKosong;
+            const finalScore = Math.round((totalCorrect / totalQuestions) * 100);
+            const tingkatSkill = finalScore >= 80 ? 'Expert' : (finalScore >= 55 ? 'Moderate' : 'Beginner');
+
+            // Hitung Durasi Pengerjaan (Tahan Refresh)
+            const endTime = parseInt(localStorage.getItem('cbt_ululalbab_endTime'), 10);
+            let timeSpentInSeconds = TOTAL_TIME_SEC;
+            if (endTime) {
+                const timeLeftNow = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+                timeSpentInSeconds = TOTAL_TIME_SEC - timeLeftNow;
+            }
+            const spentMin = Math.floor(timeSpentInSeconds / 60);
+            const spentSec = timeSpentInSeconds % 60;
+            const durasiText = `${spentMin} Menit ${spentSec} Detik`;
+
+            // Format Detail & Predikat per Sub-Kompetensi Bahasa Indonesia
+            const detailArr = [];
+            const kategoriTopikArr = [];
+
+            topicList.forEach(topic => {
+                const stat = topicStats[topic];
+                detailArr.push(`${topic}: ${stat.correct}/${stat.total}`);
+
+                let predikat = 'Need Improvement';
+                if (stat.total > 0) {
+                    const persentaseTopik = stat.correct / stat.total;
+                    if (persentaseTopik >= 0.8) predikat = 'Excellence';
+                    else if (persentaseTopik >= 0.5) predikat = 'Good';
+                } else {
+                    predikat = '-';
+                }
+                kategoriTopikArr.push(predikat);
+            });
+
+            const detailText = detailArr.join(' | ');
+
+            const payload = {
+                action: 'simpanHasilTes',
+                data: {
+                    timestamp: new Date().toLocaleString('id-ID'),
+                    nama: studentName,
+                    kelas: studentClass,
+                    skor: finalScore,
+                    benar: totalCorrect,
+                    salah: totalSalah,
+                    kosong: totalKosong,
+                    tingkat_skill: tingkatSkill,
+                    durasi: durasiText,
+                    detail: detailText,
+                    kat_1: kategoriTopikArr[0],
+                    kat_2: kategoriTopikArr[1],
+                    kat_3: kategoriTopikArr[2],
+                    kat_4: kategoriTopikArr[3],
+                    kat_5: kategoriTopikArr[4],
+                    kat_6: kategoriTopikArr[5],
+                    kat_7: kategoriTopikArr[6]
+                }
+            };
+
+            // Jika URL Apps Script belum dipasang (mode uji coba lokal), tampilkan skor langsung
+            if (!scriptURL || !scriptURL.startsWith('https://script.google.com/')) {
+                console.warn('Mode uji coba: scriptURL Apps Script belum dipasang. Menampilkan hasil lokal.');
+                showResultScreen(totalCorrect, totalSalah, totalKosong, finalScore);
+                return;
+            }
+
+            fetch(scriptURL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showResultScreen(totalCorrect, totalSalah, totalKosong, finalScore);
+                } else {
+                    alert('Respon server gagal: ' + (data.message || 'Unknown error'));
+                    showResultScreen(totalCorrect, totalSalah, totalKosong, finalScore);
+                }
+            })
+            .catch(error => {
+                alert('Terjadi kendala koneksi saat menyimpan ke Spreadsheet. Silakan screenshot halaman hasil ini dan lapor ke pengawas.');
+                console.error(error);
+                showResultScreen(totalCorrect, totalSalah, totalKosong, finalScore);
+            });
+        }
+    </script>
+</body>
+</html>
